@@ -95,12 +95,11 @@ const calDisplaySummary = function (account) {
     .filter(interest => interest >= 1) //interest >=1 only
     .reduce((accu, interest) => accu + interest, 0); //total it
   labelSumInterest.textContent = ` ${interest}€`;
-  console.log(`Interest Rate: ${account.interestRate}`);
 };
 
 const calcDisplayBalance = function (account) {
-  const balance = account.movements.reduce((accu, mov) => accu + mov, 0);
-  labelBalance.textContent = `${balance}€`;
+  account.balance = account.movements.reduce((accu, mov) => accu + mov, 0);
+  labelBalance.textContent = `${account.balance}€`;
 };
 
 /////////////////////////////////////////////////
@@ -124,6 +123,11 @@ const createUsernames = function (account) {
   });
 };
 createUsernames(accounts);
+const updateUI = function (account) {
+  displayMovement(account);
+  calcDisplayBalance(account);
+  calDisplaySummary(account);
+};
 //note
 // EVENT HANDLER
 let currentAccount;
@@ -137,14 +141,33 @@ btnLogin.addEventListener('click', function (e) {
     // display ui and welcome message
     labelWelcome.textContent = `Welcome back, ${currentAccount.owner.split(' ')[0]}`;
     containerApp.style.opacity = 1;
-    // display movements
-    displayMovement(currentAccount);
-    // display balance
-    calcDisplayBalance(currentAccount);
-    // display summary
-    calDisplaySummary(currentAccount);
+    // display movements display balance display summary
+    updateUI(currentAccount);
     inputLoginPin.value = inputLoginUsername.value = '';
     inputClosePin.blur();
     console.log('LOGIN');
+  }
+});
+
+btnTransfer.addEventListener('click', function (e) {
+  e.preventDefault();
+  const amount = parseInt(inputTransferAmount.value);
+  const recieverAccount = accounts.find(
+    acc => acc.username === inputTransferTo.value,
+  );
+  console.log(amount, recieverAccount);
+  inputTransferAmount.value = inputTransferTo.value = '';
+  if (
+    amount > 0 &&
+    recieverAccount &&
+    currentAccount.balance >= amount &&
+    recieverAccount?.username !== currentAccount.username
+  ) {
+    //doing the tranfer
+    console.log('tranfer valid');
+    currentAccount.movements.push(-amount);
+    recieverAccount.movements.push(amount);
+    // note update UI
+    updateUI(currentAccount);
   }
 });
