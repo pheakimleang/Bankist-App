@@ -6,31 +6,31 @@
 // Data
 //note just like API
 const account1 = {
-  owner: 'Jonas Schmedtmann',
+  owner: 'phea kimleang',
   movements: [200, 450, -400, 3000, -650, -130, 70, 1300],
   interestRate: 1.2, // %
-  pin: 1111,
+  pin: 111,
 };
 //note just like API
 const account2 = {
-  owner: 'Jessica Davis',
+  owner: 'phea mmean',
   movements: [5000, 3400, -150, -790, -3210, -1000, 8500, -30],
   interestRate: 1.5,
-  pin: 2222,
+  pin: 222,
 };
 //note just like API
 const account3 = {
-  owner: 'Steven Thomas Williams',
+  owner: 'mean kimhong',
   movements: [200, -200, 340, -300, -20, 50, 400, -460],
   interestRate: 0.7,
-  pin: 3333,
+  pin: 333,
 };
 //note just like API
 const account4 = {
-  owner: 'Sarah Smith',
+  owner: 'ah poy',
   movements: [430, 1000, 700, 50, 90],
   interestRate: 1,
-  pin: 4444,
+  pin: 444,
 };
 
 const accounts = [account1, account2, account3, account4];
@@ -111,7 +111,7 @@ const currencies = new Map([
   ['EUR', 'Euro'],
   ['GBP', 'Pound sterling'],
 ]);
-// const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
+const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
 // note craete username
 const createUsernames = function (account) {
   account.forEach(function (acc) {
@@ -128,10 +128,12 @@ const updateUI = function (account) {
   calcDisplayBalance(account);
   calDisplaySummary(account);
 };
-//note
 // EVENT HANDLER
+//note Login
+const newDate = new Date().toLocaleDateString('en-GB');
 let currentAccount;
 btnLogin.addEventListener('click', function (e) {
+  labelDate.textContent = newDate;
   e.preventDefault();
   currentAccount = accounts.find(
     acc => acc.username === inputLoginUsername.value,
@@ -148,7 +150,7 @@ btnLogin.addEventListener('click', function (e) {
     console.log('LOGIN');
   }
 });
-
+//note Tranfer
 btnTransfer.addEventListener('click', function (e) {
   e.preventDefault();
   const amount = parseInt(inputTransferAmount.value);
@@ -171,9 +173,21 @@ btnTransfer.addEventListener('click', function (e) {
     updateUI(currentAccount);
   }
 });
+//note
+btnLoan.addEventListener('click', function (e) {
+  e.preventDefault();
+  const amount = parseInt(inputLoanAmount.value);
+  if (amount > 0 && currentAccount.movements.some(mov => mov >= amount * 0.1)) {
+    console.log(`loan amount: ${amount}`);
+    currentAccount.movements.push(amount);
+    calcDisplayBalance(currentAccount);
+    inputLoanAmount.value = '';
+  }
+});
+
+//note Remove Account
 btnClose.addEventListener('click', function (e) {
   e.preventDefault();
-
   if (
     inputCloseUsername.value === currentAccount.username &&
     parseInt(inputClosePin.value) === currentAccount.pin
@@ -188,3 +202,8 @@ btnClose.addEventListener('click', function (e) {
   containerApp.style.opacity = 0;
   inputCloseUsername.value = inputClosePin.value = '';
 });
+
+//note current date
+
+DataView.textContent = newDate;
+console.log(newDate);

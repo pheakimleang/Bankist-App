@@ -37,3 +37,47 @@
 //   }
 // });
 // console.log(positive);
+//testing
+// console.log(movements);
+// const lastWithDrawal = movements.findLast(mov => mov < 0);
+// const lastDeposit = movements.findLastIndex(mov => mov > 0);
+// console.log(movements[lastDeposit]);
+// console.log(lastDeposit);
+// console.log(lastWithDrawal);
+
+// const lastestLargeMovementIndex = movements.findLastIndex(
+//   mov => Math.abs(mov) > 2000,
+// );
+// const largeDeposit = Math.max(...movements);
+// const smallestWithDrawal = Math.min(...movements);
+// console.log(`smallest withdrawal${smallestWithDrawal}`);
+// console.log(
+//   `your last large movements was ${movements.length - lastestLargeMovementIndex}
+// movement ago ${movements[lastestLargeMovementIndex]}`,
+// );
+// console.log(`largest deposit 2 ${largeDeposit}`);
+
+//testing
+// check it the array have spicefic value we find
+// return true false
+
+const interestRate = account1.interestRate;
+console.log(movements);
+console.log(movements.includes(-130));
+console.log(movements.includes(130));
+
+const positiveOnly = movements.filter(mov => mov > 0);
+
+console.log(`positive only ${positiveOnly}`);
+const interest = Number(
+  movements
+    .filter(mov => mov > 0)
+    .map(mov => (mov * interestRate) / 100)
+    .filter(mov => mov >= 1)
+    .reduce((accu, pinterest) => accu + pinterest),
+);
+console.log(`total interest is ${interest}`);
+console.log(typeof interest);
+
+const anyDeposit = movements.some(mov => mov > 0);
+console.log(`any deposit: ${anyDeposit}`);
