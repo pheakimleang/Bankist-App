@@ -150,6 +150,7 @@ btnLogin.addEventListener('click', function (e) {
     console.log('LOGIN');
   }
 });
+
 //note Tranfer
 btnTransfer.addEventListener('click', function (e) {
   e.preventDefault();
@@ -173,10 +174,11 @@ btnTransfer.addEventListener('click', function (e) {
     updateUI(currentAccount);
   }
 });
-//note
+//note loan
 btnLoan.addEventListener('click', function (e) {
   e.preventDefault();
-  const amount = parseInt(inputLoanAmount.value);
+  const amount = Number(inputLoanAmount.value);
+
   if (amount > 0 && currentAccount.movements.some(mov => mov >= amount * 0.1)) {
     console.log(`loan amount: ${amount}`);
     currentAccount.movements.push(amount);
@@ -202,8 +204,3 @@ btnClose.addEventListener('click', function (e) {
   containerApp.style.opacity = 0;
   inputCloseUsername.value = inputClosePin.value = '';
 });
-
-//note current date
-
-DataView.textContent = newDate;
-console.log(newDate);
