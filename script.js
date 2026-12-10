@@ -91,10 +91,11 @@ const calDisplaySummary = function (account) {
 
   const interest = account.movements
     .filter(mov => mov > 0) //deposit only
-    .map(deposit => (deposit * 1.2) / 100) //find interest
+    .map(deposit => (deposit * account.interestRate) / 100) //find interest
     .filter(interest => interest >= 1) //interest >=1 only
     .reduce((accu, interest) => accu + interest, 0); //total it
   labelSumInterest.textContent = ` ${interest}€`;
+  console.log(`Interest Rate: ${account.interestRate}`);
 };
 
 const calcDisplayBalance = function (account) {
@@ -142,6 +143,8 @@ btnLogin.addEventListener('click', function (e) {
     calcDisplayBalance(currentAccount);
     // display summary
     calDisplaySummary(currentAccount);
+    inputLoginPin.value = inputLoginUsername.value = '';
+    inputClosePin.blur();
     console.log('LOGIN');
   }
 });
