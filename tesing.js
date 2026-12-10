@@ -210,3 +210,27 @@ const fetchWeights = breeds
 const heavestFetchWeights = Math.max(...fetchWeights);
 console.log(fetchWeights);
 console.log(heavestFetchWeights);
+//testing
+
+const numbers = [35, 53, 642, 134, 613, 643];
+const sortedArrayASC = numbers.toSorted((a, b) => a - b);
+const sortedArrayDSC = numbers.toSorted((a, b) => b - a);
+console.log('original: ' + numbers);
+console.log(`ACS ${sortedArrayASC}`);
+console.log(`DSC ${sortedArrayDSC}`);
+
+//testing
+const products = [
+  { name: 'Laptop', category: 'electronics', price: 1200 },
+  { name: 'Shirt', category: 'clothing', price: 30 },
+  { name: 'Phone', category: 'electronics', price: 800 },
+];
+
+const groupByName = Object.groupBy(products, item => item.name);
+console.log(groupByName);
+const elecPrices = products
+  .filter(product => product.category.includes('electronics'))
+  .map(product => product.price)
+  .flat()
+  .reduce((accu, price) => accu + price, 0);
+console.log(elecPrices);
