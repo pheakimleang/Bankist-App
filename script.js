@@ -3,7 +3,6 @@
 /////////////////////////////////////////////////
 /////////////////////////////////////////////////
 // BANKIST APP
-
 // Data
 //note just like API
 const account1 = {
@@ -62,46 +61,87 @@ const inputLoanAmount = document.querySelector('.form__input--loan-amount');
 const inputCloseUsername = document.querySelector('.form__input--user');
 const inputClosePin = document.querySelector('.form__input--pin');
 // note
-const displayMovement = function (movements) {
+const displayMovement = function (account) {
   // console.log(containerMovements.innerHTML);
   containerMovements.innerHTML = '';
-  movements.forEach(function (mov, i) {
+  account.movements.forEach(function (mov, i) {
     const type = mov > 0 ? 'deposit' : 'withdrawal';
     const html = `
     <div class="movements__row">
     <div class="movements__type movements__type--${type}">${i + 1} ${type}</div>
     <div class="movements__date">3 days ago</div>
-    <div class="movements__value">${mov}</div>
+    <div class="movements__value">${mov}€</div>
     </div>
     `;
     // note insert into html method
     containerMovements.insertAdjacentHTML('afterbegin', html);
   });
 };
-displayMovement(account1.movements);
+
+const calDisplaySummary = function (account) {
+  const income = account.movements
+    .filter(mov => mov > 0)
+    .reduce((accu, mov) => accu + mov, 0);
+  labelSumIn.textContent = `${income}€`;
+
+  const out = account.movements
+    .filter(mov => mov < 0)
+    .reduce((accu, mov) => accu + mov, 0);
+  labelSumOut.textContent = `${Math.abs(out)}€`;
+
+  const interest = account.movements
+    .filter(mov => mov > 0) //deposit only
+    .map(deposit => (deposit * 1.2) / 100) //find interest
+    .filter(interest => interest >= 1) //interest >=1 only
+    .reduce((accu, interest) => accu + interest, 0); //total it
+  labelSumInterest.textContent = ` ${interest}€`;
+};
+
+const calcDisplayBalance = function (account) {
+  const balance = account.movements.reduce((accu, mov) => accu + mov, 0);
+  labelBalance.textContent = `${balance}€`;
+};
+
 /////////////////////////////////////////////////
 /////////////////////////////////////////////////
 // LECTURES
-
+//note
 const currencies = new Map([
   ['USD', 'United States dollar'],
   ['EUR', 'Euro'],
   ['GBP', 'Pound sterling'],
 ]);
-
-const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
-/////////////////////////////////////////////////
-// note
-// const checkDog = function (dogsJulia, dogsKate) {
-//   const dogsJuliaCorrected = dogsJulia.slice();
-//   dogsJuliaCorrected.splice(0, 1);
-//   dogsJuliaCorrected.splice(-2);
-//   console.log(dogsJuliaCorrected);
-//   const dogs = dogsJuliaCorrected.concat(dogsKate);
-//   console.log(dogs);
-//   dogs.forEach(function (age, i) {
-//     const text = age >= 3 ? 'adult' : 'puppy';
-//     console.log(`dog number ${i + 1} is a ${text}`);
-//   });
-// };
-// checkDog([3, 5, 2, 12, 7], [4, 1, 15, 8, 3]);
+// const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
+// note craete username
+const createUsernames = function (account) {
+  account.forEach(function (acc) {
+    acc.username = acc.owner
+      .toLowerCase()
+      .split(' ')
+      .map(name => name[0])
+      .join('');
+  });
+};
+createUsernames(accounts);
+//note
+// EVENT HANDLER
+let currentAccount;
+btnLogin.addEventListener('click', function (e) {
+  e.preventDefault();
+  currentAccount = accounts.find(
+    acc => acc.username === inputLoginUsername.value,
+  );
+  console.log(currentAccount);
+  if (currentAccount?.pin == parseInt(inputLoginPin.value)) {
+    // display ui and welcome message
+    labelWelcome.textContent = `Welcome back, ${currentAccount.owner.split(' ')[0]}`;
+    containerApp.style.opacity = 1;
+    // display movements
+    displayMovement(currentAccount);
+    // display balance
+    calcDisplayBalance(currentAccount);
+    // display summary
+    calDisplaySummary(currentAccount);
+    console.log('LOGIN');
+  }
+});
