@@ -171,3 +171,20 @@ btnTransfer.addEventListener('click', function (e) {
     updateUI(currentAccount);
   }
 });
+btnClose.addEventListener('click', function (e) {
+  e.preventDefault();
+
+  if (
+    inputCloseUsername.value === currentAccount.username &&
+    parseInt(inputClosePin.value) === currentAccount.pin
+  ) {
+    const index = accounts.findIndex(
+      acc => acc.username === currentAccount.username,
+    );
+    //note delete account
+    accounts.splice(index, 1);
+  }
+  //note hide IU
+  containerApp.style.opacity = 0;
+  inputCloseUsername.value = inputClosePin.value = '';
+});
