@@ -8,7 +8,7 @@ const account1 = {
   owner: 'phea kimleang',
   movements: [200, 450, -400, 3000, -650, -130, 70, 1300],
   interestRate: 1.2, // %
-  pin: 111,
+  pin: 123,
   movementsDates: [
     '2019-11-01T13:15:33.035Z',
     '2019-11-30T09:48:16.867Z',
@@ -22,10 +22,10 @@ const account1 = {
 };
 //note just like API
 const account2 = {
-  owner: 'phea mmean',
+  owner: 'phea mean',
   movements: [5000, 3400, -150, -790, -3210, -1000, 8500, -30],
   interestRate: 1.5,
-  pin: 222,
+  pin: 123,
   movementsDates: [
     '2019-11-01T13:15:33.035Z',
     '2019-11-30T09:48:16.867Z',
@@ -39,10 +39,10 @@ const account2 = {
 };
 //note just like API
 const account3 = {
-  owner: 'mean kimhong',
+  owner: 'na na',
   movements: [200, -200, 340, -300, -20, 50, 400, -460],
   interestRate: 0.7,
-  pin: 333,
+  pin: 123,
   movementsDates: [
     '2019-11-01T13:15:33.035Z',
     '2019-11-30T09:48:16.867Z',
@@ -56,10 +56,10 @@ const account3 = {
 };
 //note just like API
 const account4 = {
-  owner: 'ah poy',
+  owner: 'rei rei',
   movements: [430, 1000, 700, 50, 90],
   interestRate: 1,
-  pin: 444,
+  pin: 123,
   movementsDates: [
     '2019-11-01T13:15:33.035Z',
     '2019-11-30T09:48:16.867Z',
@@ -91,6 +91,7 @@ const inputTransferAmount = document.querySelector('.form__input--amount');
 const inputLoanAmount = document.querySelector('.form__input--loan-amount');
 const inputCloseUsername = document.querySelector('.form__input--user');
 const inputClosePin = document.querySelector('.form__input--pin');
+
 // note
 let sort = false;
 const displayMovement = function (account) {
@@ -122,6 +123,8 @@ const displayMovement = function (account) {
     containerMovements.insertAdjacentHTML('afterbegin', html);
   });
 };
+
+//note calculate and display summary
 const calDisplaySummary = function (account) {
   const income = account.movements
     .filter(mov => mov > 0)
@@ -152,6 +155,7 @@ const currencies = new Map([
   ['GBP', 'Pound sterling'],
 ]);
 const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
+
 // note craete username
 const createUsernames = function (account) {
   account.forEach(function (acc) {
@@ -168,11 +172,9 @@ const updateUI = function (account) {
   calcDisplayBalance(account);
   calDisplaySummary(account);
 };
+
 // EVENT HANDLER
-//note Login
-//testing
-// const newDate = new Date().toLocaleDateString('en-GB');
-// note
+//note date
 const now = new Date();
 const day = `${now.getDate()}`.padStart(2, 0);
 const month = `${now.getMonth() + 1}`.padStart(2, 0);
@@ -180,8 +182,42 @@ const year = now.getFullYear();
 const hour = now.getHours();
 const min = now.getMinutes();
 labelDate.textContent = `${day}/${month}/${year}, ${hour}:${min}`;
-//note testing fake login
-let currentAccount;
+
+//note
+let currentAccount, timer;
+
+//testing fake-login
+// currentAccount = account1;
+// displayMovement(currentAccount);
+// containerApp.style.opacity = 1;
+
+//note Logout-Timer
+const startLogOutTimer = function () {
+  //set time to 2 min
+  let time = 120;
+  let timer;
+  const tick = function () {
+    const min = String(Math.trunc(time / 60)).padStart(2, 0);
+    const sec = String(Math.trunc(time % 60)).padStart(2, 0);
+    //each call print remining to UI
+    labelTimer.textContent = `${min}:${sec}`;
+    console.log(time);
+    //when time 0 stop timer and logout user
+    if (time === 0) {
+      clearInterval(timer);
+      labelWelcome.textContent = `Log in to get started`;
+      containerApp.style.opacity = 0;
+    }
+    //decrease 1
+    time--;
+  };
+  //print timer every sec
+  tick();
+  timer = setInterval(tick, 1000);
+  return timer;
+};
+
+//note Login
 btnLogin.addEventListener('click', function (e) {
   e.preventDefault();
   currentAccount = accounts.find(
@@ -197,8 +233,14 @@ btnLogin.addEventListener('click', function (e) {
     inputLoginPin.value = inputLoginUsername.value = '';
     inputLoginPin.blur();
     console.log('LOGIN');
+    console.log('started timer cowndown...');
+
+    //note check timer if it still running clear it
+    if (timer) clearInterval(timer);
+    timer = startLogOutTimer();
   }
 });
+
 //note Tranfer
 btnTransfer.addEventListener('click', function (e) {
   e.preventDefault();
@@ -223,20 +265,30 @@ btnTransfer.addEventListener('click', function (e) {
     recieverAccount.movementsDates.push(date);
     // note update UI
     updateUI(currentAccount);
+    // note every tranfer reset the timer (it mean user is still active)
+    clearInterval(timer);
+    timer = startLogOutTimer();
   }
 });
+
 //note loan
 btnLoan.addEventListener('click', function (e) {
   e.preventDefault();
   const amount = Math.floor(inputLoanAmount.value);
   if (amount > 0 && currentAccount.movements.some(mov => mov >= amount * 0.1)) {
-    console.log(`loan amount: ${amount}`);
-    currentAccount.movements.push(amount);
-    currentAccount.movementsDates.push(new Date().toISOString());
-    updateUI(currentAccount);
-    inputLoanAmount.value = '';
+    setTimeout(function () {
+      console.log(`loan amount: ${amount}`);
+      currentAccount.movements.push(amount);
+      currentAccount.movementsDates.push(new Date().toISOString());
+      updateUI(currentAccount);
+      inputLoanAmount.value = '';
+      clearInterval(timer);
+      timer = startLogOutTimer();
+    }, 2500);
   }
+  // note every loan reset the timer (it mean user is still active)
 });
+
 //note Remove Account
 btnClose.addEventListener('click', function (e) {
   e.preventDefault();
@@ -254,7 +306,7 @@ btnClose.addEventListener('click', function (e) {
   containerApp.style.opacity = 0;
   inputCloseUsername.value = inputClosePin.value = '';
 });
-//note create date
+
 //note sorting
 btnSort.addEventListener('click', function (e) {
   e.preventDefault();
