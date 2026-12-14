@@ -123,9 +123,14 @@ YOUR TASKS:
 2. Find the name of the only breed that likes both "running" and "fetch" ("dogBothActivities" variable)
 3. Create an array "allActivities" of all the activities of all the dog breeds
 4. Create an array "uniqueActivities" that contains only the unique activities (no activity repetitions). HINT: Use a technique with a special data structure that we studied a few sections ago.
-5. Many dog breeds like to swim. What other activities do these dogs like? Store all the OTHER activities these breeds like to do, in a unique array called "swimmingAdjacent".
-6. Do all the breeds have an average weight of 10kg or more? Log to the console whether "true" or "false".
-7. Are there any breeds that are "active"? "Active" means that the dog has 3 or more activities. Log to the console whether "true" or "false".
+5. Many dog breeds like to swim. What other activities do
+ these dogs like? Store all the OTHER activities these breeds
+like to do, in a unique array called "swimmingAdjacent".
+6. Do all the breeds have an average weight of 10kg or more?
+Log to the console whether "true" or "false".
+7. Are there any breeds that are "active"? 
+"Active" means that the dog has 3 or more 
+activities. Log to the console whether "true" or "false".
 
 BONUS: What's the average weight of the heaviest breed that likes to fetch? HINT: Use the "Math.max" method along with the ... operator.
 
@@ -170,32 +175,26 @@ const breeds = [
 ];
 
 //note
-// 1
-const hustkyWeight = breeds.find(
-  breed => breed.breed === 'Husky',
-).averageWeight;
-console.log(hustkyWeight);
-// 2
-const dogBothActivities = breeds.find(
-  breed =>
-    breed.activities.includes('running') && breed.activities.includes('fetch'),
-).breed;
-console.log(dogBothActivities);
+//1
+const huskyAverageWeight = breeds.find(breed => breed.breed === "Husky").averageWeight;
+console.log(huskyAverageWeight);
+//2
+const bothActivety = breeds.find(breed=> 
+  breed.activities.includes("fetch") && breed.activities.includes("running")
+).breed
+console.log(bothActivety);
 //3
-const allActivities = breeds.map(breed => breed.activities).flat();
-console.log(allActivities);
+const allActivety = breeds.map(breed => breed.activities).flat();
+console.log(allActivety);
 //4
-const uniqueActivities = [...new Set(allActivities)];
+const uniqueActivities = [...new Set(allActivety)];
 console.log(uniqueActivities);
 //5
-const swimmingAdjacent = [
-  ...new Set(
-    breeds
-      .filter(breed => breed.activities.includes('swimming'))
-      .flatMap(breed => breed.activities)
-      .filter(actv => actv !== 'swimming'),
-  ),
-];
+const swimmingAdjacent = [...new Set(
+  breeds.filter(breed => breed.activities.includes("swimming"))
+.flatMap(act => act.activities)
+.filter(act => act !== "swimming")
+)]
 console.log(swimmingAdjacent);
 //6
 const avgWeight = breeds.some(breed => breed.averageWeight >= 10);
@@ -203,34 +202,3 @@ console.log(avgWeight);
 //7
 const active = breeds.some(breed => breed.activities.length >= 3);
 console.log(active);
-//8
-const fetchWeights = breeds
-  .filter(breed => breed.activities.includes('fetch'))
-  .map(breed => breed.averageWeight);
-const heavestFetchWeights = Math.max(...fetchWeights);
-console.log(fetchWeights);
-console.log(heavestFetchWeights);
-//testing
-
-const numbers = [35, 53, 642, 134, 613, 643];
-const sortedArrayASC = numbers.toSorted((a, b) => a - b);
-const sortedArrayDSC = numbers.toSorted((a, b) => b - a);
-console.log('original: ' + numbers);
-console.log(`ACS ${sortedArrayASC}`);
-console.log(`DSC ${sortedArrayDSC}`);
-
-//testing
-const products = [
-  { name: 'Laptop', category: 'electronics', price: 1200 },
-  { name: 'Shirt', category: 'clothing', price: 30 },
-  { name: 'Phone', category: 'electronics', price: 800 },
-];
-
-const groupByName = Object.groupBy(products, item => item.name);
-console.log(groupByName);
-const elecPrices = products
-  .filter(product => product.category.includes('electronics'))
-  .map(product => product.price)
-  .flat()
-  .reduce((accu, price) => accu + price, 0);
-console.log(elecPrices);
