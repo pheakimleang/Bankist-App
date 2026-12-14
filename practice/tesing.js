@@ -233,14 +233,14 @@
 // //   .flat()
 // //   .reduce((accu, price) => accu + price, 0);
 // // console.log(elecPrices);
-console.log(1, 2, 3, 4, 5, 6, 7);
-console.log(new Array(1, 2, 3, 4, 5, 6, 7));
+// console.log(1, 2, 3, 4, 5, 6, 7);
+// console.log(new Array(1, 2, 3, 4, 5, 6, 7));
 
-const x = new Array(7);
-console.log(x);
-// x.map(() => 5);
-x.fill(3);
-console.log(x);
-//
-const y = Array.from({ length: 7 }, () => 2);
-console.log(y);
+// const x = new Array(7);
+// console.log(x);
+// // x.map(() => 5);
+// x.fill(3);
+// console.log(x);
+// //
+// const y = Array.from({ length: 7 }, () => 2);
+// console.log(y);
