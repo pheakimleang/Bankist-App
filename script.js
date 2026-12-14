@@ -1,5 +1,4 @@
 'use strict';
-
 /////////////////////////////////////////////////
 /////////////////////////////////////////////////
 // BANKIST APP
@@ -10,6 +9,16 @@ const account1 = {
   movements: [200, 450, -400, 3000, -650, -130, 70, 1300],
   interestRate: 1.2, // %
   pin: 111,
+  movementsDates: [
+    '2019-11-01T13:15:33.035Z',
+    '2019-11-30T09:48:16.867Z',
+    '2019-12-25T06:04:23.907Z',
+    '2020-02-05T14:18:46.235Z',
+    '2020-02-05T16:33:06.386Z',
+    '2020-04-10T14:43:26.374Z',
+    '2020-06-25T18:49:59.371Z',
+    '2020-07-26T12:01:20.894Z',
+  ],
 };
 //note just like API
 const account2 = {
@@ -17,6 +26,16 @@ const account2 = {
   movements: [5000, 3400, -150, -790, -3210, -1000, 8500, -30],
   interestRate: 1.5,
   pin: 222,
+  movementsDates: [
+    '2019-11-01T13:15:33.035Z',
+    '2019-11-30T09:48:16.867Z',
+    '2019-12-25T06:04:23.907Z',
+    '2020-02-05T14:18:46.235Z',
+    '2020-02-05T16:33:06.386Z',
+    '2020-04-10T14:43:26.374Z',
+    '2020-06-25T18:49:59.371Z',
+    '2020-07-26T12:01:20.894Z',
+  ],
 };
 //note just like API
 const account3 = {
@@ -24,6 +43,16 @@ const account3 = {
   movements: [200, -200, 340, -300, -20, 50, 400, -460],
   interestRate: 0.7,
   pin: 333,
+  movementsDates: [
+    '2019-11-01T13:15:33.035Z',
+    '2019-11-30T09:48:16.867Z',
+    '2019-12-25T06:04:23.907Z',
+    '2020-02-05T14:18:46.235Z',
+    '2020-02-05T16:33:06.386Z',
+    '2020-04-10T14:43:26.374Z',
+    '2020-06-25T18:49:59.371Z',
+    '2020-07-26T12:01:20.894Z',
+  ],
 };
 //note just like API
 const account4 = {
@@ -31,10 +60,15 @@ const account4 = {
   movements: [430, 1000, 700, 50, 90],
   interestRate: 1,
   pin: 444,
+  movementsDates: [
+    '2019-11-01T13:15:33.035Z',
+    '2019-11-30T09:48:16.867Z',
+    '2019-12-25T06:04:23.907Z',
+    '2020-02-05T14:18:46.235Z',
+    '2020-02-05T16:33:06.386Z',
+  ],
 };
-
 const accounts = [account1, account2, account3, account4];
-
 // Elements
 const labelWelcome = document.querySelector('.welcome');
 const labelDate = document.querySelector('.date');
@@ -43,16 +77,13 @@ const labelSumIn = document.querySelector('.summary__value--in');
 const labelSumOut = document.querySelector('.summary__value--out');
 const labelSumInterest = document.querySelector('.summary__value--interest');
 const labelTimer = document.querySelector('.timer');
-
 const containerApp = document.querySelector('.app');
 const containerMovements = document.querySelector('.movements');
-
 const btnLogin = document.querySelector('.login__btn');
 const btnTransfer = document.querySelector('.form__btn--transfer');
 const btnLoan = document.querySelector('.form__btn--loan');
 const btnClose = document.querySelector('.form__btn--close');
 const btnSort = document.querySelector('.btn--sort');
-
 const inputLoginUsername = document.querySelector('.login__input--user');
 const inputLoginPin = document.querySelector('.login__input--pin');
 const inputTransferTo = document.querySelector('.form__input--to');
@@ -61,47 +92,56 @@ const inputLoanAmount = document.querySelector('.form__input--loan-amount');
 const inputCloseUsername = document.querySelector('.form__input--user');
 const inputClosePin = document.querySelector('.form__input--pin');
 // note
+let sort = false;
 const displayMovement = function (account) {
   // console.log(containerMovements.innerHTML);
   containerMovements.innerHTML = '';
-  account.movements.forEach(function (mov, i) {
-    const type = mov > 0 ? 'deposit' : 'withdrawal';
+  const movs = account.movements.map((mov, i) => ({
+    movement: mov,
+    date: account.movementsDates[i],
+  }));
+  const sortedMovs = sort
+    ? movs.slice().sort((a, b) => a.movement - b.movement)
+    : movs;
+  sortedMovs.forEach(function (mov, i) {
+    const type = mov.movement > 0 ? 'deposit' : 'withdrawal';
+    //note date
+    const date = new Date(mov.date);
+    const day = `${date.getDate()}`.padStart(2, 0);
+    const month = `${date.getMonth() + 1}`.padStart(2, 0);
+    const year = date.getFullYear();
+    const displayDate = `${day}/${month}/${year}`;
     const html = `
     <div class="movements__row">
     <div class="movements__type movements__type--${type}">${i + 1} ${type}</div>
-    <div class="movements__date">3 days ago</div>
-    <div class="movements__value">${mov}€</div>
+    <div class="movements__date">${displayDate}</div>
+    <div class="movements__value">${mov.movement.toFixed(2)}€</div>
     </div>
     `;
     // note insert into html method
     containerMovements.insertAdjacentHTML('afterbegin', html);
   });
 };
-
 const calDisplaySummary = function (account) {
   const income = account.movements
     .filter(mov => mov > 0)
     .reduce((accu, mov) => accu + mov, 0);
-  labelSumIn.textContent = `${income}€`;
-
+  labelSumIn.textContent = `${income.toFixed(2)}€`;
   const out = account.movements
     .filter(mov => mov < 0)
     .reduce((accu, mov) => accu + mov, 0);
-  labelSumOut.textContent = `${Math.abs(out)}€`;
-
+  labelSumOut.textContent = `${Math.abs(out).toFixed(2)}€`;
   const interest = account.movements
     .filter(mov => mov > 0) //deposit only
     .map(deposit => (deposit * account.interestRate) / 100) //find interest
     .filter(interest => interest >= 1) //interest >=1 only
     .reduce((accu, interest) => accu + interest, 0); //total it
-  labelSumInterest.textContent = ` ${interest}€`;
+  labelSumInterest.textContent = ` ${interest.toFixed(2)}€`;
 };
-
 const calcDisplayBalance = function (account) {
   account.balance = account.movements.reduce((accu, mov) => accu + mov, 0);
-  labelBalance.textContent = `${account.balance}€`;
+  labelBalance.textContent = `${account.balance.toFixed(2)}€`;
 };
-
 /////////////////////////////////////////////////
 /////////////////////////////////////////////////
 // LECTURES
@@ -130,10 +170,19 @@ const updateUI = function (account) {
 };
 // EVENT HANDLER
 //note Login
-const newDate = new Date().toLocaleDateString('en-GB');
+//testing
+// const newDate = new Date().toLocaleDateString('en-GB');
+// note
+const now = new Date();
+const day = `${now.getDate()}`.padStart(2, 0);
+const month = `${now.getMonth() + 1}`.padStart(2, 0);
+const year = now.getFullYear();
+const hour = now.getHours();
+const min = now.getMinutes();
+labelDate.textContent = `${day}/${month}/${year}, ${hour}:${min}`;
+//note testing fake login
 let currentAccount;
 btnLogin.addEventListener('click', function (e) {
-  labelDate.textContent = newDate;
   e.preventDefault();
   currentAccount = accounts.find(
     acc => acc.username === inputLoginUsername.value,
@@ -146,11 +195,10 @@ btnLogin.addEventListener('click', function (e) {
     // display movements display balance display summary
     updateUI(currentAccount);
     inputLoginPin.value = inputLoginUsername.value = '';
-    inputClosePin.blur();
+    inputLoginPin.blur();
     console.log('LOGIN');
   }
 });
-
 //note Tranfer
 btnTransfer.addEventListener('click', function (e) {
   e.preventDefault();
@@ -168,8 +216,11 @@ btnTransfer.addEventListener('click', function (e) {
   ) {
     //doing the tranfer
     console.log('tranfer valid');
+    const date = new Date().toISOString();
     currentAccount.movements.push(-amount);
+    currentAccount.movementsDates.push(date);
     recieverAccount.movements.push(amount);
+    recieverAccount.movementsDates.push(date);
     // note update UI
     updateUI(currentAccount);
   }
@@ -177,16 +228,15 @@ btnTransfer.addEventListener('click', function (e) {
 //note loan
 btnLoan.addEventListener('click', function (e) {
   e.preventDefault();
-  const amount = Number(inputLoanAmount.value);
-
+  const amount = Math.floor(inputLoanAmount.value);
   if (amount > 0 && currentAccount.movements.some(mov => mov >= amount * 0.1)) {
     console.log(`loan amount: ${amount}`);
     currentAccount.movements.push(amount);
-    calcDisplayBalance(currentAccount);
+    currentAccount.movementsDates.push(new Date().toISOString());
+    updateUI(currentAccount);
     inputLoanAmount.value = '';
   }
 });
-
 //note Remove Account
 btnClose.addEventListener('click', function (e) {
   e.preventDefault();
@@ -204,5 +254,10 @@ btnClose.addEventListener('click', function (e) {
   containerApp.style.opacity = 0;
   inputCloseUsername.value = inputClosePin.value = '';
 });
-
-
+//note create date
+//note sorting
+btnSort.addEventListener('click', function (e) {
+  e.preventDefault();
+  sort = !sort;
+  displayMovement(currentAccount);
+});
