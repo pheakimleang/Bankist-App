@@ -7,6 +7,7 @@ A simple banking application built with **HTML, CSS, and Vanilla JavaScript**. T
 [View Live Demo](YOUR_DEPLOYED_LINK_HERE)
 
 ## Demo Accounts
+**use username to tranfer**
 | Username | PIN | Account |
 |---|---|---|
 | `pk` | `123` | Phea Kimleang |
