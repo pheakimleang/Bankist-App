@@ -4,7 +4,7 @@ A simple banking application built with **HTML, CSS, and Vanilla JavaScript**. T
 
 ## Live Demo
 
-[View Live Demo](YOUR_DEPLOYED_LINK_HERE)
+[View Live Demo](reiybankist-app.vercel.app)
 
 ## Demo Accounts
 **use username to tranfer**
