@@ -45,9 +45,6 @@ Bankist-App/
 ├── logo.png
 ├── icon.png
 ├── Bankist-flowchart.png
-├── package.json
-├── .prettierrc
-│
 └── practice/
     ├── tesing.js
     ├── testArrMethod.js
@@ -69,7 +66,7 @@ Through this project, I practiced:
 - Managing application data and updating the UI.
 
 ## Important Note
-This is a front-end learning project. All account information and transactions are stored in JavaScript memory.
+This is a front-end learning project. All account information stored in JavaScript memory.
 
 **Do not use real banking credentials or financial information.**
 build as my JavaScript learning project.
